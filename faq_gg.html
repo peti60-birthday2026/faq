@@ -210,6 +210,7 @@
         <label class="check"><input type="checkbox" data-k="c6"><span>Regie → Quiz: echte Fragen bei „Wer kennt Peti am besten?“ eingetragen, die Preise von 1966 geprüft</span></label>
         <label class="check"><input type="checkbox" data-k="c7"><span>Fotos fürs Foto-Raten hochgeladen und Fragen dazu geschrieben</span></label>
         <label class="check"><input type="checkbox" data-k="c8"><span>Druckvorlagen gedruckt: QR-Aushang, Bingo, 60 Gründe, Zeitkapsel, Schätzglas, Ja-Nein, Karten</span></label>
+        <label class="check"><input type="checkbox" data-k="c20"><span>Nach dem Wunsch-Schluss (28.12.): Admin-Ansicht → „Wünsche bei Spotify suchen“ und in die Playlist übertragen, nicht gefundene Songs von Hand ergänzen</span></label>
         <div class="phase">Am Abend, vor den Gästen</div>
         <label class="check"><input type="checkbox" data-k="c9"><span>Laptop am Beamer: <b>Jetzt läuft</b> oder <b>Spiele-Beamer</b> geöffnet, einmal hineingeklickt (Vollbild und Ton an)</span></label>
         <label class="check"><input type="checkbox" data-k="c10"><span>Regie auf deinem Handy oder Tablet geöffnet (Code eingeben) und Startbild auf den Beamer gelegt</span></label>
@@ -355,6 +356,48 @@
           <li>Gäste, deren Handy ihre Wünsche noch kennt, tragen diese beim nächsten Öffnen ebenfalls automatisch wieder ein.</li>
         </ol>
       </div></details>
+      <details><summary>Wie kommen die Wünsche in eine Spotify-Playlist?</summary><div class="a">
+        <p>Unter der Einstellung „Songs pro Person“ gibt es den Kasten <b>„🎧 Wünsche in eine Spotify-Playlist“</b>.</p>
+        <ol>
+          <li><b>Einmalig vorbereiten</b>: In der Spotify-App die Adresse der Admin-Seite als Redirect URI eintragen (siehe nächste Frage).</li>
+          <li>„Mit Spotify verbinden“ und mit dem Spotify-Konto anmelden, in dem die Playlist landen soll. Danach bist du automatisch zurück in der Admin-Ansicht, ohne den Code nochmal einzugeben.</li>
+          <li>Namen der Playlist prüfen (Vorschlag: „Peti wird 60 🎂“).</li>
+          <li>„🔎 Wünsche bei Spotify suchen“. Für jeden Wunsch erscheint der gefundene Song mit Cover:
+            <ul>
+              <li><b>gefunden</b> (grün): passt, ist schon angehakt</li>
+              <li><b>unsicher</b> (gelb): Spotify hat etwas Ähnliches gefunden. Prüfen und nur anhaken, wenn es stimmt.</li>
+              <li><b>nicht gefunden</b> (rot): später in der Spotify-App von Hand hinzufügen</li>
+              <li><b>schon drin</b> / <b>doppelt</b>: ist schon in der Playlist oder wurde mehrfach gewünscht</li>
+            </ul>
+          </li>
+          <li>„✅ Ausgewählte in die Playlist“. Beim ersten Mal wird die Playlist angelegt.</li>
+        </ol>
+        <p><b>Neue Wünsche nachtragen</b>: einfach wieder „Wünsche bei Spotify suchen“ und übertragen. Was schon drin ist, wird übersprungen, es entstehen keine doppelten Songs.</p>
+        <div class="note">Die Suche bevorzugt Originale. Live-, Karaoke- oder Remix-Versionen nimmt sie nur, wenn sie so gewünscht wurden. Die Playlist wird <b>privat</b> angelegt. In der Spotify-App kannst du sie öffentlich machen oder mit anderen teilen.</div>
+      </div></details>
+      <details><summary>Spotify einrichten: Schritt für Schritt (einmalig)</summary><div class="a">
+        <p>Die Spotify-App mit der Client ID gibt es schon. Sie wird auch für die Jetzt-läuft-Anzeige benutzt. Es fehlt nur die Adresse der Admin-Seite.</p>
+        <ol>
+          <li>Am Laptop <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> öffnen und mit dem Spotify-Konto anmelden, mit dem die App angelegt wurde.</li>
+          <li>Die App anklicken (Client ID beginnt mit <code>53f488e8</code>).</li>
+          <li>Oben rechts <b>Settings</b>, dann <b>Edit</b>.</li>
+          <li>Bei <b>Redirect URIs</b> genau diese Adresse einfügen und <b>Add</b> klicken:<br><code>https://peti60-birthday2026.github.io/wunschliste/admin.html</code></li>
+          <li>Die Adresse der Jetzt-läuft-Anzeige bleibt zusätzlich stehen:<br><code>https://peti60-birthday2026.github.io/wunschliste/anzeige.html</code></li>
+          <li>Ganz unten <b>Save</b> klicken.</li>
+          <li>Reiter <b>User Management</b>: Dort muss das Spotify-Konto stehen, in dem die Playlist landen soll (Name und E-Mail des Kontos). Fehlt es: eintragen und <b>Add user</b> klicken. Bis zu 5 Konten sind möglich.</li>
+          <li>Fertig. Jetzt in der Admin-Ansicht „Mit Spotify verbinden“.</li>
+        </ol>
+        <div class="note warn">Spotify verlangt seit 2026 für solche Apps ein <b>Premium-Konto</b> beim Besitzer der App.</div>
+      </div></details>
+      <details><summary>Spotify meldet einen Fehler. Was tun?</summary><div class="a">
+        <ul>
+          <li><b>„INVALID_CLIENT: Invalid redirect URI“</b> oder <b>„Spotify kennt diese Adresse noch nicht“</b>: Die Adresse der Admin-Seite steht nicht (genau) bei den Redirect URIs. Zeichen für Zeichen vergleichen, ohne <code>/</code> am Ende, ohne <code>?</code> oder <code>#</code>.</li>
+          <li><b>„Spotify verweigert den Zugriff (403)“</b>: Das Konto fehlt unter <b>User Management</b>, oder es hat kein Premium.</li>
+          <li><b>„Spotify-Sitzung abgelaufen“</b>: nochmal „Mit Spotify verbinden“.</li>
+          <li>Die Verbindung gilt nur auf dem Gerät, auf dem du dich angemeldet hast. Die Jetzt-läuft-Anzeige wird separat verbunden.</li>
+        </ul>
+      </div></details>
+      <details><summary>Kann ich eine zweite Playlist anlegen oder die Playlist löschen?</summary><div class="a"><p>„Nächstes Mal neue Playlist anlegen“ sorgt dafür, dass beim nächsten Übertragen eine neue Playlist entsteht. Die alte bleibt in Spotify erhalten. Löschen geht nur in der Spotify-App: Playlist öffnen, „…“, „Löschen“.</p></div></details>
       <details><summary>Bekomme ich die Wünsche auch per E-Mail?</summary><div class="a"><p>Ja, jeder Wunsch wird zusätzlich über Web3Forms an die hinterlegte Adresse geschickt. Das ist gleichzeitig eine Sicherung.</p></div></details>
     </section>
 
