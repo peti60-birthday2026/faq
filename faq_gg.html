@@ -339,7 +339,7 @@
       </div>
       <p class="intro">Übersicht aller Wünsche, sortiert nach Gästen.</p>
       <details><summary>Was sehe ich hier?</summary><div class="a">
-        <p>Alle Gäste mit ihrer Anzahl an Wünschen, ihrer aktuellen PIN und eventuell vergebenen Sonder-PINs. Oben steht die Gesamtzahl, darunter ein Suchfeld nach Name oder Song.</p>
+        <p>Alle Gäste mit ihren Wünschen, der Anzahl, ihrer aktuellen PIN und eventuell vergebenen Sonder-PINs. Oben steht die Gesamtzahl, darunter ein Suchfeld nach Name oder Song.</p>
       </div></details>
       <details><summary>Wie ändere ich, wie viele Songs jeder wünschen darf?</summary><div class="a"><p>Bei „Songs pro Person“ die Zahl ändern und „Speichern“. Gilt sofort für alle.</p></div></details>
       <details><summary>Wie setze ich eine PIN zurück?</summary><div class="a">
@@ -355,6 +355,28 @@
           <li>Die Admin-Ansicht am besten immer auf demselben Gerät öffnen, und das ab und zu. Dieses Gerät behält eine vollständige Kopie und stellt fehlende Wünsche automatisch wieder her.</li>
           <li>Gäste, deren Handy ihre Wünsche noch kennt, tragen diese beim nächsten Öffnen ebenfalls automatisch wieder ein.</li>
         </ol>
+      </div></details>
+      <details><summary>Oben steht „Ably speichert die Wünsche nicht dauerhaft“. Was tun? (Ably-Regel anlegen)</summary><div class="a">
+        <p>Ohne diese Einstellung hebt Ably jede Nachricht nur <b>2 Minuten</b> auf. Wünsche, die ankommen, während die Admin-Ansicht zu ist, fehlen dann dort. Die E-Mail kommt trotzdem. So legst du die Regel einmalig an:</p>
+        <ol>
+          <li>Auf <a href="https://ably.com/login" target="_blank" rel="noopener">ably.com</a> anmelden und die App öffnen, zu der der Schlüssel gehört (meist die einzige).</li>
+          <li>Oben den Reiter <b>Settings</b> öffnen und nach unten zu <b>Rules</b> (Channel rules) scrollen.</li>
+          <li><b>Add new rule</b> klicken.</li>
+          <li>Bei <b>Namespace</b> genau eintragen: <code>playlist-geburtstag-2026</code></li>
+          <li>Anhaken: <b>Persist last message</b> und <b>Persist all messages</b>. Alles andere so lassen.</li>
+          <li><b>Create channel rule</b> (bzw. <b>Save</b>) klicken.</li>
+        </ol>
+        <p>Danach die Admin-Ansicht einmal neu laden. Spätestens nach 3 Minuten verschwindet die Warnung.</p>
+        <div class="note">Wünsche gehen dabei nicht endgültig verloren: Sie stehen in deinen E-Mails, und jedes Gäste-Handy schickt fehlende eigene Wünsche beim nächsten Öffnen der Wunschliste automatisch nochmal. Bisher fehlende Wünsche holst du mit „📧 Aus E-Mails übernehmen“ (siehe nächste Frage) zurück.</div>
+      </div></details>
+      <details><summary>Wie trage ich einen Wunsch von Hand ein oder übernehme ihn aus einer E-Mail?</summary><div class="a">
+        <p>In der Admin-Ansicht <b>„➕ Wunsch von Hand eintragen“</b> aufklappen.</p>
+        <ul>
+          <li><b>Einzeln</b>: Name (vorhandene Gäste werden vorgeschlagen), Songtitel, Künstler, „Eintragen“.</li>
+          <li><b>Aus E-Mails</b>: Den Text einer oder mehrerer Wunsch-Mails in das große Feld kopieren und „Wünsche erkennen &amp; eintragen“. Es reichen die Zeilen <code>Titel:</code>, <code>Künstler:</code>, <code>Von:</code>. Man kann auch mehrere Mails hintereinander einfügen.</li>
+          <li><b>Als Liste</b>: eine Zeile pro Wunsch: <code>Name; Titel; Künstler</code></li>
+        </ul>
+        <p>Schon vorhandene Wünsche werden übersprungen, also lieber zu viel einfügen als zu wenig. Von Hand eingetragene Wünsche sind mit „von Hand“ markiert. Sie erscheinen überall wie normale Wünsche: in der Jetzt-läuft-Anzeige, bei „Wessen Wunsch?“ und in der Spotify-Playlist. Bei bekannten Gästen zählen sie auch zu deren Limit.</p>
       </div></details>
       <details><summary>Wie kommen die Wünsche in eine Spotify-Playlist?</summary><div class="a">
         <p>Unter der Einstellung „Songs pro Person“ gibt es den Kasten <b>„🎧 Wünsche in eine Spotify-Playlist“</b>.</p>
