@@ -363,7 +363,7 @@
           <li>Oben den Reiter <b>Settings</b> öffnen und nach unten zu <b>Rules</b> (Channel rules) scrollen.</li>
           <li><b>Add new rule</b> klicken.</li>
           <li>Bei <b>Namespace</b> genau eintragen: <code>playlist-geburtstag-2026</code></li>
-          <li>Anhaken: <b>Persist last message</b>. Lässt Ably nur eines von beiden zu, genau dieses nehmen: Es hebt den gesicherten Stand mit allen Wünschen 1 Jahr lang auf.</li><li>Dasselbe nochmal mit dem Namespace <code>spiele-geburtstag-2026</code> (auch nur <b>Persist last message</b>).</li>
+          <li>Anhaken: <b>Persist last message</b>. Lässt Ably nur eines von beiden zu, genau dieses nehmen: Es hebt den gesicherten Stand mit allen Wünschen 1 Jahr lang auf.</li><li>Insgesamt vier Regeln anlegen, alle nur mit <b>Persist last message</b>:<br><code>playlist-geburtstag-2026</code><br><code>playlist-geburtstag-2026:*</code> (wichtig: hier liegt der gesicherte Stand mit allen Wünschen)<br><code>spiele-geburtstag-2026</code><br><code>spiele-geburtstag-2026:*</code><br>Ably wendet eine Regel nur auf genau den eingetragenen Namen an. Erst <code>:*</code> erfasst auch die Unterkanäle.</li>
           <li><b>Create channel rule</b> (bzw. <b>Save</b>) klicken.</li>
         </ol>
         <p>Danach die Admin-Ansicht einmal neu laden und nach ein paar Minuten nochmal neu laden. Dann ist die Warnung weg.</p>
