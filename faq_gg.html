@@ -203,7 +203,7 @@
       <div id="checklist">
         <div class="phase">Ein paar Tage vorher</div>
         <label class="check"><input type="checkbox" data-k="c1"><span>Alle Ordner online gestellt (z. B. GitHub Pages) und die Startseite einmal im Handy geöffnet</span></label>
-        <label class="check"><input type="checkbox" data-k="c2"><span>Im Ably-Dashboard die Channel Rule für <code>playlist-geburtstag-2026</code> angelegt („Persist last message“ und „Persist all messages“)</span></label>
+        <label class="check"><input type="checkbox" data-k="c2"><span>Im Ably-Dashboard die Channel Rule für <code>playlist-geburtstag-2026</code> angelegt („Persist last message“)</span></label>
         <label class="check"><input type="checkbox" data-k="c3"><span>Link zur Wunschliste an die Gäste geschickt</span></label>
         <label class="check"><input type="checkbox" data-k="c4"><span>Spotify-App angelegt, Redirect URI eingetragen und die Jetzt-läuft-Anzeige einmal verbunden</span></label>
         <label class="check"><input type="checkbox" data-k="c5"><span>Regie → Einstellungen: Name und Geburtstag eingetragen</span></label>
@@ -252,7 +252,7 @@
 
       <details><summary>Wo werden die Wünsche gespeichert?</summary><div class="a">
         <p>An zwei Stellen: bei Ably (online) und zusätzlich als Kopie in jedem Browser, der die Seite geöffnet hatte. Fehlt online etwas, stellt ein Gerät mit vollständiger Kopie es automatisch wieder her. Das erledigt die Datei <code>wunsch-sync.js</code>.</p>
-        <div class="note">Ohne passende Einstellung hebt Ably Nachrichten nur 2 Minuten auf. Deshalb im Ably-Dashboard unter <b>Settings → Rules</b> eine Regel für den Namespace <code>playlist-geburtstag-2026</code> mit „Persist last message“ und „Persist all messages“ anlegen.</div>
+        <div class="note">Ohne passende Einstellung hebt Ably Nachrichten nur 2 Minuten auf. Deshalb im Ably-Dashboard unter <b>Settings → Rules</b> eine Regel für den Namespace <code>playlist-geburtstag-2026</code> mit „Persist last message“ anlegen.</div>
       </div></details>
 
       <details><summary>Wie lautet der Code für Admin und Regie, und wie ändere ich ihn?</summary><div class="a">
@@ -363,10 +363,10 @@
           <li>Oben den Reiter <b>Settings</b> öffnen und nach unten zu <b>Rules</b> (Channel rules) scrollen.</li>
           <li><b>Add new rule</b> klicken.</li>
           <li>Bei <b>Namespace</b> genau eintragen: <code>playlist-geburtstag-2026</code></li>
-          <li>Anhaken: <b>Persist last message</b> und <b>Persist all messages</b>. Alles andere so lassen.</li>
+          <li>Anhaken: <b>Persist last message</b>. Lässt Ably nur eines von beiden zu, genau dieses nehmen: Es hebt den gesicherten Stand mit allen Wünschen 1 Jahr lang auf.</li><li>Dasselbe nochmal mit dem Namespace <code>spiele-geburtstag-2026</code> (auch nur <b>Persist last message</b>).</li>
           <li><b>Create channel rule</b> (bzw. <b>Save</b>) klicken.</li>
         </ol>
-        <p>Danach die Admin-Ansicht einmal neu laden. Spätestens nach 3 Minuten verschwindet die Warnung.</p>
+        <p>Danach die Admin-Ansicht einmal neu laden und nach ein paar Minuten nochmal neu laden. Dann ist die Warnung weg.</p>
         <div class="note">Wünsche gehen dabei nicht endgültig verloren: Sie stehen in deinen E-Mails, und jedes Gäste-Handy schickt fehlende eigene Wünsche beim nächsten Öffnen der Wunschliste automatisch nochmal. Bisher fehlende Wünsche holst du mit „📧 Aus E-Mails übernehmen“ (siehe nächste Frage) zurück.</div>
       </div></details>
       <details><summary>Wie trage ich einen Wunsch von Hand ein oder übernehme ihn aus einer E-Mail?</summary><div class="a">
